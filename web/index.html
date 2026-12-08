@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Dye House Recipe &amp; Batch-Lot Manager · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Dye House Recipes <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="business"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Textiles &amp; dyeing · India and the Philippines</p>
+    <h1>Dye recipes, batch cards and lot records</h1>
+    <p class="lede">Keep every recipe with its dye percentages, auxiliaries, liquor ratio, temperature and time. Make a batch card for any weight of fabric, record what was really weighed and run, and when a buyer reorders a shade, find the recipe by colour.</p>
+    <div class="who">
+      <span class="pill">Small dye houses, hand-dyers, printing units</span>
+      <span class="pill reg">CIEDE2000 · ZDHC MRSL · OEKO-TEX · GST / VAT</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="search" aria-pressed="true">Find a shade</button>
+    <button type="button" data-tab="recipes" aria-pressed="false">Recipes</button>
+    <button type="button" data-tab="card" aria-pressed="false">Batch card</button>
+    <button type="button" data-tab="lots" aria-pressed="false">Lot log</button>
+    <button type="button" data-tab="chemicals" aria-pressed="false">Dyes &amp; auxiliaries</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── find a shade ───────── -->
+  <section class="card panel" id="panel-search">
+    <h2>Have we dyed this shade before?</h2>
+    <p class="hint">Give the shade as a spectrophotometer reading (L*, a*, b*, D65) or pick it on screen, and add words if you like: the buyer, the shade card number, a dye name. Recipes are ranked by CIEDE2000 colour difference against the approved standard and every lot that passed. A screen colour is only an approximation of fabric, so those matches are marked.</p>
+    <div class="row3">
+      <div class="field"><label for="s-l">L*</label><div class="inp"><input type="text" inputmode="decimal" id="s-l" placeholder="45.2"></div></div>
+      <div class="field"><label for="s-a">a*</label><div class="inp"><input type="text" inputmode="decimal" id="s-a" placeholder="58.1"></div></div>
+      <div class="field"><label for="s-b">b*</label><div class="inp"><input type="text" inputmode="decimal" id="s-b" placeholder="35.4"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="s-hex">or pick a colour <span class="hint">approximate</span></label>
+        <div class="pickrow"><input type="color" id="s-hex" value="#7e22ce"><label class="inline" for="s-usehex"><input type="checkbox" id="s-usehex"> use it</label></div>
+      </div>
+      <div class="field"><label for="s-q">Words</label><div class="inp"><input type="text" id="s-q" placeholder="navy acme"></div></div>
+      <div class="field"><label for="s-sub">Substrate</label><div class="inp"><input type="text" id="s-sub" placeholder="cotton"></div></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="s-run">Search</button>
+      <button class="btn ghost" type="button" id="s-clear">Clear</button>
+    </div>
+    <div id="s-results"></div>
+  </section>
+
+  <!-- ───────── recipes ───────── -->
+  <section class="card panel" id="panel-recipes" hidden>
+    <h2>Recipe book</h2>
+    <div class="tablewrap"><table class="breakdown grid" id="r-table"></table></div>
+
+    <h3 class="sub" id="r-form-title">Add a recipe</h3>
+    <form id="r-form" autocomplete="off">
+      <div class="row3">
+        <div class="field"><label for="r-code">Recipe code</label><div class="inp"><input type="text" id="r-code" required placeholder="R-0042"></div></div>
+        <div class="field"><label for="r-name">Shade name</label><div class="inp"><input type="text" id="r-name" required placeholder="Deep Navy"></div></div>
+        <div class="field"><label for="r-buyer">Buyer <span class="hint">optional</span></label><div class="inp"><input type="text" id="r-buyer"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="r-card">Shade card / standard ref.</label><div class="inp"><input type="text" id="r-card"></div></div>
+        <div class="field"><label for="r-sub">Substrate</label><div class="inp"><input type="text" id="r-sub" placeholder="cotton knit"></div></div>
+        <div class="field"><label for="r-class">Dye class</label><div class="inp"><input type="text" id="r-class" list="dyeclasses" placeholder="reactive"></div></div>
+      </div>
+      <datalist id="dyeclasses"><option value="reactive"><option value="disperse"><option value="vat"><option value="sulphur"><option value="direct"><option value="acid"><option value="basic"><option value="natural"><option value="pigment"></datalist>
+      <div class="row3">
+        <div class="field"><label for="r-l">Standard L* <span class="hint">optional</span></label><div class="inp"><input type="text" inputmode="decimal" id="r-l"></div></div>
+        <div class="field"><label for="r-a">a*</label><div class="inp"><input type="text" inputmode="decimal" id="r-a"></div></div>
+        <div class="field"><label for="r-b">b*</label><div class="inp"><input type="text" inputmode="decimal" id="r-b"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="r-hex">Screen swatch <span class="hint">approximate</span></label>
+          <div class="pickrow"><input type="color" id="r-hex" value="#808080"><label class="inline" for="r-usehex"><input type="checkbox" id="r-usehex"> keep it</label></div>
+        </div>
+        <div class="field"><label for="r-lr">Liquor ratio 1 :</label><div class="inp"><input type="text" inputmode="decimal" id="r-lr" required placeholder="8"></div></div>
+        <div class="field"><label for="r-tol">Pass limit, ΔE00 <span class="hint">blank = house default</span></label><div class="inp"><input type="text" inputmode="decimal" id="r-tol"></div></div>
+      </div>
+
+      <h3 class="sub">Dyes and auxiliaries</h3>
+      <p class="hint">Dyes are usually dosed in per cent on the weight of fabric (% owf); salt, alkali and most auxiliaries in grams per litre of bath (g/L), which depends on the liquor ratio.</p>
+      <div id="r-lines"></div>
+      <div class="btnrow"><button class="btn ghost" type="button" id="r-addline">Add a line</button></div>
+
+      <h3 class="sub">Process</h3>
+      <div id="r-steps"></div>
+      <div class="btnrow"><button class="btn ghost" type="button" id="r-addstep">Add a step</button></div>
+
+      <div class="field"><label for="r-notes">Notes</label><div class="inp"><input type="text" id="r-notes"></div></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save recipe</button>
+        <button class="btn ghost" type="button" id="r-reset">Clear the form</button>
+      </div>
+      <p class="note">Saving under an existing code makes a new version. Lots already issued keep the version they were dyed to, so the log always shows exactly what went into each lot.</p>
+    </form>
+  </section>
+
+  <!-- ───────── batch card ───────── -->
+  <section class="card panel" id="panel-card" hidden>
+    <h2>Batch card</h2>
+    <div class="row3">
+      <div class="field"><label for="c-recipe">Recipe</label><select id="c-recipe"></select></div>
+      <div class="field"><label for="c-kg">Weight of goods</label><div class="inp has-suf"><input type="text" inputmode="decimal" id="c-kg" placeholder="250"><span class="suf">kg</span></div></div>
+      <div class="field"><label for="c-date">Date</label><div class="inp"><input type="date" id="c-date"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="c-machine">Machine</label><div class="inp"><input type="text" id="c-machine" placeholder="Soft-flow 2"></div></div>
+      <div class="field"><label for="c-order">Buyer order / PO</label><div class="inp"><input type="text" id="c-order"></div></div>
+      <div class="field"><label for="c-lot">Lot number <span class="hint">blank = next number</span></label><div class="inp"><input type="text" id="c-lot"></div></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="c-preview">Preview the card</button>
+      <button class="btn primary" type="button" id="c-issue">Issue this lot</button>
+      <button class="btn ghost" type="button" id="c-print">Print</button>
+    </div>
+    <div id="c-out" class="printable"></div>
+  </section>
+
+  <!-- ───────── lot log ───────── -->
+  <section class="card panel" id="panel-lots" hidden>
+    <h2>Lot log</h2>
+    <div class="tablewrap"><table class="breakdown grid" id="l-table"></table></div>
+    <div id="l-detail"></div>
+  </section>
+
+  <!-- ───────── chemicals ───────── -->
+  <section class="card panel" id="panel-chemicals" hidden>
+    <h2>Dyes and auxiliaries</h2>
+    <div class="tablewrap"><table class="breakdown grid" id="ch-table"></table></div>
+    <h3 class="sub">Add or edit</h3>
+    <form id="ch-form" autocomplete="off">
+      <div class="row3">
+        <div class="field"><label for="ch-id">Short code</label><div class="inp"><input type="text" id="ch-id" required placeholder="rr195"></div></div>
+        <div class="field"><label for="ch-name">Name</label><div class="inp"><input type="text" id="ch-name" required placeholder="Reactive Red 195"></div></div>
+        <div class="field"><label for="ch-kind">Kind</label><select id="ch-kind"><option value="dye">dye</option><option value="auxiliary">auxiliary</option></select></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="ch-ci">Colour Index name <span class="hint">optional</span></label><div class="inp"><input type="text" id="ch-ci"></div></div>
+        <div class="field"><label for="ch-supplier">Supplier</label><div class="inp"><input type="text" id="ch-supplier"></div></div>
+        <div class="field"><label for="ch-hsn">HSN code <span class="hint">as on the invoice</span></label><div class="inp"><input type="text" id="ch-hsn"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="ch-price">Price per kg <span class="hint">before tax</span></label><div class="inp"><input type="text" inputmode="decimal" id="ch-price" placeholder="1250.00"></div></div>
+        <div class="field"><label for="ch-tax"><span id="ch-taxlabel">GST</span> rate % <span class="hint">from your invoice; check current rules</span></label><div class="inp"><input type="text" inputmode="decimal" id="ch-tax"></div></div>
+        <div class="field"><label for="ch-zdhc">ZDHC MRSL level declared</label><select id="ch-zdhc"><option value="0">not declared</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option></select></div>
+      </div>
+      <div class="field"><label for="ch-cas">CAS numbers <span class="hint">from the safety data sheet, comma separated; the check digit is verified</span></label><div class="inp"><input type="text" id="ch-cas" placeholder="7647-14-5"></div></div>
+      <div class="field"><label for="ch-notes">Notes</label><div class="inp"><input type="text" id="ch-notes"></div></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save</button>
+        <button class="btn ghost" type="reset">Clear</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Settings</h2>
+    <div class="row3">
+      <div class="field"><label for="st-business">Business name</label><div class="inp"><input type="text" id="st-business"></div></div>
+      <div class="field"><label for="st-currency">Currency</label><select id="st-currency"><option value="INR">INR (₹)</option><option value="PHP">PHP (₱)</option></select></div>
+      <div class="field"><label for="st-taxlabel">Tax name</label><select id="st-taxlabel"><option value="GST">GST</option><option value="VAT">VAT</option></select></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="st-prefix">Lot prefix</label><div class="inp"><input type="text" id="st-prefix"></div></div>
+      <div class="field"><label for="st-tax">Default tax rate % <span class="hint">pre-fills new chemicals; check current rules</span></label><div class="inp"><input type="text" inputmode="decimal" id="st-tax"></div></div>
+      <div class="field"><label for="st-shade">Default pass limit, ΔE00</label><div class="inp"><input type="text" inputmode="decimal" id="st-shade"></div></div>
+    </div>
+    <h3 class="sub">Process tolerances <span class="hint">house conventions, not rules</span></h3>
+    <div class="row3">
+      <div class="field"><label for="st-weigh">Weighing ± %</label><div class="inp"><input type="text" inputmode="decimal" id="st-weigh"></div></div>
+      <div class="field"><label for="st-liquor">Bath volume ± %</label><div class="inp"><input type="text" inputmode="decimal" id="st-liquor"></div></div>
+      <div class="field"><label for="st-temp">Temperature ± °C</label><div class="inp"><input type="number" id="st-temp" min="0" max="50"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="st-time">Time ± minutes</label><div class="inp"><input type="number" id="st-time" min="0" max="600"></div></div>
+      <div class="field"><label for="st-zdhc">Require ZDHC MRSL level</label><select id="st-zdhc"><option value="0">off</option><option value="1">1 or higher</option><option value="2">2 or higher</option><option value="3">3</option></select></div>
+    </div>
+    <h3 class="sub">Restricted substances</h3>
+    <p class="hint">Your own list, one per line as <code>CAS | name | source | note</code>. Copy it from the current ZDHC MRSL, the OEKO-TEX limit values or your buyer's RSL; this tool ships none, because those lists are revised and the version you are bound by is the one in your buyer's contract. A recipe containing a chemical that declares a listed CAS number cannot be issued as a lot.</p>
+    <textarea id="st-restricted" rows="6" spellcheck="false"></textarea>
+    <div class="btnrow"><button class="btn primary" type="button" id="st-save">Save settings</button></div>
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">Everything is in one JSON file, written with owner-only permissions. Back it up by copying it.</p>
+    <pre id="datafile"></pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your recipes stay on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

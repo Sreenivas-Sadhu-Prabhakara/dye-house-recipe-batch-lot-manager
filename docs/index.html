@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Dye House Recipe &amp; Batch-Lot Manager · Open MSME</title>
+<meta name="description" content="A free, single-binary recipe book for small dye houses: store dye percentages, auxiliaries, liquor ratio, temperature and time; generate batch cards for any lot weight; log actual against target; and find the recipe for a reordered shade by CIEDE2000 colour difference.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Dye House Recipes <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Textiles &amp; dyeing · India and the Philippines</p>
+    <h1>Dye recipes, batch cards and lot records</h1>
+    <p class="lede">When dye recipes and shade cards live in a stained notebook, a buyer's reorder becomes guesswork and the dyer pays for the rejects. This keeps every recipe in one place, scales it to any lot, records what was really weighed and run, and finds the recipe for a shade by colour.</p>
+    <div class="who">
+      <span class="pill">Small dye houses, hand-dyers, printing units</span>
+      <span class="pill reg">CIEDE2000 · ZDHC MRSL · OEKO-TEX · GST / VAT</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>A recipe book.</strong> Each recipe holds its dyes and auxiliaries, each dosed in <em>per cent on the weight of fabric</em> (% owf) or <em>grams per litre</em> of bath (g/L), plus the liquor ratio, the process steps (temperature, time, pH), the buyer, the shade card reference and the approved standard as an L*a*b* reading or a screen swatch. Saving a changed recipe makes a new version. Every lot keeps a copy of the version it was dyed to.</p>
+    <p><strong>Batch cards.</strong> Pick a recipe and type the weight of goods. The tool works out the bath volume from the liquor ratio and the weight of every dye and chemical, priced at your own purchase prices and tax rates. Issuing the card gives the lot a number (<code>LOT-2026-0001</code>) and enters it in the log.</p>
+    <p><strong>Actual against target.</strong> After dyeing, type what was really weighed, the real bath volume, the temperatures and times that were really run, any shading additions, and the result reading. The tool compares each one with the card and flags anything outside your tolerances. It gives the shade a pass or fail in CIEDE2000 against the standard, and marks whether the lot was <em>right first time</em>.</p>
+    <p><strong>What the lot actually received.</strong> Weighed amounts plus additions are turned back into % owf and g/L. If a lot passed only after additions, those figures are a better recipe than the one you started from. One click saves them as the recipe's next version.</p>
+    <p><strong>Find a shade.</strong> When a buyer reorders, give the shade as a spectrophotometer reading or pick it on screen, and add words if you like. Recipes are ranked by colour difference against both the approved standard and <em>every approved lot</em> of that recipe, with each recipe's right-first-time rate next to it.</p>
+    <p><strong>A chemical check.</strong> Record the CAS numbers from each product's safety data sheet and the ZDHC MRSL conformance level its supplier has declared. Keep your own restricted-substance list. A recipe that uses a listed substance cannot be issued as a lot.</p>
+
+    <h2>Worked example</h2>
+    <p>Recipe <code>R-001</code>, a tomato red on cotton knit, liquor ratio 1:8. Prices and tax rates are what one owner typed in from their own invoices, used here only to show the arithmetic.</p>
+    <pre>Weight of goods 100 kg  →  bath 100 × 8 = 800.0 L
+
+chemical            dose        weigh out    price/kg   cost        tax
+Reactive Red 195    2 % owf     2.000 kg     1250.00    2500.00     450.00 @ 18%
+Common salt         60 g/L      48.000 kg       8.00     384.00      19.20 @ 5%
+Soda ash            20 g/L      16.000 kg      30.00     480.00       0.00 @ 0%
+                                             before tax 3364.00  tax 469.20
+                                             total      3833.20  per kg goods 33.64</pre>
+    <p>The lot was weighed with 2.010 kg of dye (+0.5 %, inside ±2 %) and 45.000 kg of salt (−6.25 %, flagged). It needed a 100 g shading addition of the red, measured ΔE00 0.33 against the standard, and was approved. It passed, but not right first time. What it actually received was <strong>2.11 % owf</strong> of the red and <strong>56.25 g/L</strong> of salt. Those figures can become version 2 of the recipe.</p>
+
+    <h2>Who it's for</h2>
+    <p>Small dye houses, process houses and hand-dyers in <strong>India</strong> (Tiruppur, Erode, Surat, Ludhiana, Bhilwara and the handloom clusters) and the <strong>Philippines</strong> (natural-dye weavers, small garment dyers, screen and batik printers). It is for any business where the master dyer's notebook is the only copy of what makes a shade.</p>
+
+    <h2>The rules it implements</h2>
+    <h3>Colour difference: CIEDE2000</h3>
+    <p>Shades are compared in <strong>CIE 1976 L*a*b*</strong> (ISO/CIE 11664-4) using the <strong>CIEDE2000</strong> colour-difference formula (CIE Publication 142-2001; ISO/CIE 11664-6), with parametric factors kL = kC = kH = 1. The implementation is tested against the worked pairs published by Sharma, Wu and Dalal (2005). The CIE 1976 ΔE*ab is shown beside it. The default pass limit of ΔE00 1.0 is a <em>house convention</em>, not a standard. Set it per recipe to whatever your buyer approves against. Screen colours are converted from sRGB under D65 and are always marked approximate.</p>
+    <h3>Chemical restrictions: ZDHC MRSL and OEKO-TEX</h3>
+    <p>The <strong>ZDHC Manufacturing Restricted Substances List</strong> sets which substances may not be intentionally used in textile chemical formulations, and products are assessed to <strong>conformance levels 1 to 3</strong>. <strong>OEKO-TEX</strong> publishes limit values for its certifications. Buyers often add their own RSL. All of these lists are revised, so <strong>this tool ships no list and no limit value</strong>. You copy in the entries you are bound by, with the source and version, and set the conformance level you require. The tool checks your recipes against the CAS numbers each supplier has declared. It cannot test a product for something its supplier did not declare. CAS numbers are checked for a valid check digit when they are typed in.</p>
+    <h3>GST and VAT on dyes and auxiliaries</h3>
+    <p>In India, dyes and auxiliaries are bought with <strong>GST</strong> (Central Goods and Services Tax Act, 2017 and the state acts), classified by HSN code. Synthetic organic colouring matter falls under heading 3204. In the Philippines, purchases carry <strong>VAT</strong> under the National Internal Revenue Code. Rates are revised by notification, so <strong>no rate is shipped</strong>. Each chemical carries the rate printed on your purchase invoice (check current rules), and the batch card shows cost before tax, tax and total. Money is held in whole paise or centavos, and every figure is computed exactly.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/dye-house-recipe-batch-lot-manager
+cd dye-house-recipe-batch-lot-manager
+go build -o dye-house-recipe-batch-lot-manager .
+./dye-house-recipe-batch-lot-manager
+
+# choose a different port or data file
+./dye-house-recipe-batch-lot-manager -addr 127.0.0.1:8137 -data ~/dyehouse.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. Start under <strong>Dyes &amp; auxiliaries</strong> with what you buy, add a recipe, then make a batch card.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, written with owner-only permissions and replaced atomically so an interrupted save cannot corrupt it. Recipes are a dye house's trade secret: the tool binds to loopback, makes <strong>no outbound network call of any kind</strong>, and has no account, telemetry or third-party script. Back up by copying the file.</p>
+
+    <div class="featgrid">
+      <div class="feat"><h3>Exact scaling</h3><p>Milligrams, millilitres and paise as integers. 0.0035 % owf on 12.345 kg weighs out 0.432 g every time.</p></div>
+      <div class="feat"><h3>Versioned recipes</h3><p>Edits make a new version, and lots keep the version and prices they were issued with.</p></div>
+      <div class="feat"><h3>Right-first-time rate</h3><p>Per recipe, across all its lots: approved without additions, out of all lots assessed.</p></div>
+      <div class="feat"><h3>Shade search</h3><p>CIEDE2000 against the standard and every approved lot, by reading or screen colour, with text and substrate filters.</p></div>
+      <div class="feat"><h3>Tolerances you set</h3><p>Weighing, bath volume, temperature, time and shade, all house conventions with stated defaults.</p></div>
+      <div class="feat"><h3>Printable cards</h3><p>The batch card prints clean for the machine floor.</p></div>
+    </div>
+
+    <div class="note">
+      <p><strong>Scope.</strong> This is a record-keeping and arithmetic aid. It does not predict a recipe from a colour (it is not colour-matching software), does not drive a spectrophotometer or dispensing system, does not certify anything against ZDHC or OEKO-TEX, and files nothing with any tax authority. A shade passed on screen colours is only an indication. Approve on fabric under the buyer's light source.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

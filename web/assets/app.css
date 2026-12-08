@@ -1,0 +1,62 @@
+/* Dye House Recipe & Batch-Lot Manager — the few components the shared kit
+   does not carry. Built from the kit's tokens so light and dark both work. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 72ch; margin: 0 0 12px; }
+.hint { font-weight: 400; color: var(--ink-3); font-size: .78rem; }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 640px) { .row3, .row2 { grid-template-columns: 1fr; } }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+.empty { font-size: .9rem; color: var(--ink-3); }
+
+input[type=date], textarea { width: 100%; font: inherit; font-size: .95rem; padding: 10px 12px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+textarea { font-family: var(--mono); font-size: .82rem; }
+input[type=color] { width: 56px; height: 42px; padding: 2px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--surface); cursor: pointer; }
+.pickrow { display: flex; align-items: center; gap: 10px; }
+label.inline { font-size: .85rem; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; }
+
+.tablewrap { overflow-x: auto; }
+table.grid { min-width: 640px; }
+table.grid td.mono, table.grid td.num { font-family: var(--mono); font-size: .82rem; }
+table.grid button, .rowedit button { font: inherit; font-size: .76rem; cursor: pointer; padding: 4px 9px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); margin-right: 4px; }
+table.grid button:hover { color: var(--ink); border-color: var(--ink-3); }
+table.grid button.danger:hover, .rowedit button.danger:hover { color: var(--bad); border-color: var(--bad); }
+table.grid tr.bad td { background: color-mix(in srgb, var(--bad) 7%, transparent); }
+td .sub2 { display: block; font-size: .76rem; color: var(--ink-3); }
+
+.swatch { display: inline-block; width: 22px; height: 22px; border-radius: 5px; border: 1px solid var(--line-2); vertical-align: middle; }
+.swatch.big { width: 64px; height: 64px; border-radius: 10px; }
+
+.rowedit { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; margin-bottom: 8px; align-items: center; }
+.rowedit.steps { grid-template-columns: 2fr 1fr 1fr 1fr auto; }
+.rowedit.adds { grid-template-columns: 2fr 1fr auto; }
+.rowedit input, .rowedit select { padding: 8px 10px; font-size: .88rem; }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .72rem; padding: 3px 8px;
+  border-radius: 6px; white-space: nowrap; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.chip.red { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.chip.amber { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.chip.green { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+
+.findings { list-style: none; padding: 0; margin: 10px 0; font-size: .85rem; }
+.findings li { padding: 6px 10px; border-radius: 7px; margin-bottom: 6px; border: 1px solid var(--line); background: var(--surface-2); }
+.findings li.block { border-left: 3px solid var(--bad); color: var(--bad); }
+.findings li.warn { border-left: 3px solid var(--warn); }
+
+.cardhead { display: flex; gap: 16px; align-items: center; margin: 18px 0 10px; }
+.cardhead h3 { margin: 0; }
+.cardhead .meta { font-size: .85rem; color: var(--ink-3); }
+.detail { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 8px; }
+
+@media print {
+  .tabs, .flash, .hero, #panel-card .row3, #panel-card .btnrow { display: none !important; }
+  .panel:not(#panel-card) { display: none !important; }
+}

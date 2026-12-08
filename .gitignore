@@ -1,0 +1,14 @@
+# the built binary
+/dye-house-recipe-batch-lot-manager
+/dye-house-recipe-batch-lot-manager.exe
+
+# the recipe book — a dye house's recipes are its trade secret, never commit them
+*-data.json
+*-data.json.tmp-*
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
